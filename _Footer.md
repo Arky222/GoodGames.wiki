@@ -1,3 +1,3 @@
-Proyecto Integrado _Nombre del Proyecto_ de _Curso_ del [IES Gran Capitan](https://informatica.iesgrancapitan.org) 
-- [@username1](http://www.github.com/username1)
-- [@username2](http://www.github.com/username2)
+Proyecto Integrado _GoodGames_ de _2º DAMP_ del [IES Gran Capitan](https://informatica.iesgrancapitan.org) (2024/2025)
+- [@Smarcas](https://github.com/Smarcas) — Sergio Martínez del Castillo
+- [@Alecocluc](https://github.com/Alecocluc) — Álex Coca Lucena

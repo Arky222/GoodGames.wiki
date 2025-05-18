@@ -1,9 +1,9 @@
 # Módulo de Proyecto Integrado
-## Proyecto: _Título_
-### Curso <20xx/20xx>
+## Proyecto: _GoodGames_
+### Curso <2024/2025>
 
-### _Nombre del alumno 1 - Curso_
-### _Nombre del alumno 2 - Curso_
+### _Sergio Martínez del Castillo - 2º Desarrollo de Aplicaciones Multiplataforma_
+### _Álex Coca Lucena - 2º Desarrollo de Aplicaciones Multiplataforma_
 
 ---
 
