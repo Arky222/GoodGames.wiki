@@ -23,6 +23,8 @@
    1. Requisitos funcionales
    2. Requisitos de información
 5. [Plan de trabajo](4Doc_Plan_Trabajo)
+   1. Fases de desarrollo
+   2. Reparto de responsabilidades
 6. [Diseño](5Doc_Diseño)
    1. Diseño general
    2. Diseño detallado
@@ -31,7 +33,7 @@
    1. Herramientas hardware
    2. Herramientas software
    3. Personal
-   4.  Presupuesto
+   4. Presupuesto
 9. [Conclusiones](8Doc_Conclusiones)
    1. Grado de consecución de objetivos
    2. Problemas encontrados

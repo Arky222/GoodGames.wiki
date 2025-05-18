@@ -1,8 +1,8 @@
-## 7.1. Herramientas hardware
+## 8.1. Herramientas hardware
 
 Dado que el desarrollo se centra en una aplicación Android y un _backend_ en entorno de servidor, los requerimientos hardware son relativamente modestos. Se utilizarán los siguientes recursos físicos:
 
-- **Ordenador de desarrollo principal**  
+- **Ordenador para _backend_**  
   - Procesador: procesador de 4 núcleos o superior
   - Memoria RAM: mínimo 8 GB
   - Almacenamiento SSD (preferiblemente con al menos 256 GB libres)
@@ -15,7 +15,7 @@ Dado que el desarrollo se centra en una aplicación Android y un _backend_ en en
 - **Conexión a internet estable**  
   - Para sincronización con repositorio GitHub, pruebas de API y documentación en línea.
 
-## 7.2. Herramientas software
+## 8.2. Herramientas software
 
 El ecosistema de desarrollo se compone de herramientas modernas, multiplataforma y en su mayoría de código abierto o gratuitas para uso educativo:
 
@@ -47,7 +47,7 @@ El ecosistema de desarrollo se compone de herramientas modernas, multiplataforma
 - **Draw.io** (para diagramas de arquitectura o entidad-relación)
 - **Trello** (para la organización del trabajo)
 
-## 7.3. Personal
+## 8.3. Personal
 
 - **Desarrolladores del proyecto**
     - [@Smarcas](https://github.com/Smarcas) — Responsable principalmente del _backend_ (gestión de la base de datos SQL, creación de los endpoints usando FastAPI, SQLAlchemy y Pydantic en Python) y de la documentación.
@@ -57,6 +57,6 @@ El ecosistema de desarrollo se compone de herramientas modernas, multiplataforma
     - Acompaña el desarrollo desde el punto de vista pedagógico.
     - Supervisa el cumplimiento de objetivos formativos y temporales.
 
-## 7.4. Presupuesto
+## 8.4. Presupuesto
 
 No existe ningún presupuesto para el presente proyecto, pero en caso de necesitar desarrollarlo, sería necesario tener en cuenta, principalmente, al personal desarrollando la aplicación y, de forma secundaria, el _hosting_ en el que mantengamos la información.

@@ -1,4 +1,4 @@
-# 1. Objetivos
+# 2. Objetivos
 
 Como mencionamos, el proyecto consiste en el desarrollo de una aplicación móvil nativa para Android enfocada en la gestión de un _backlog_ de videojuegos.
 
@@ -6,11 +6,11 @@ Siguiendo esta idea, podemos definir tres tipos de objetivos: generales, especí
 
 Estos últimos objetivos están orientados al crecimiento y evolución natural del sistema en un entorno real, por lo que no se plantean como objetivos de cara a la versión inicial de la aplicación. A pesar de que se implementarán aquellos que sean viables.
 
-## 1.1. Objetivo general
+## 2.1. Objetivo general
 
 Diseñar y desarrollar una aplicación móvil completa que sirva como plataforma de referencia para la gestión de videojuegos y la consulta de información relacionada.
 
-## 1.2. Objetivos específicos
+## 2.2. Objetivos específicos
 
 - Implementar una interfaz intuitiva en Android Studio utilizando Kotlin.
 
@@ -26,7 +26,7 @@ Diseñar y desarrollar una aplicación móvil completa que sirva como plataforma
 
 - Establecer una arquitectura escalable que permita integrar nuevas funcionalidades en el futuro.
 
-## 1.3. Objetivos secundarios
+## 2.3. Objetivos secundarios
 
 - Implementar un sistema de notificaciones _push_ que informe a los usuarios sobre lanzamientos relevantes, novedades en juegos marcados para ello o likes a sus reseñas.
 
