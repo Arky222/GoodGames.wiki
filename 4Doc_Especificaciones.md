@@ -2,6 +2,43 @@
 
 Esta sección detalla los aspectos clave del sistema desde el punto de vista funcional, de información y tecnológico. Se pretende establecer una base sólida sobre la que construir tanto la aplicación móvil como el _backend_ que le da soporte.
 
+---
+
+### Arquitectura del sistema
+
+Por otro lado, será necesario dividir la aplicación en tres capas:
+
+1. **Frontend móvil (Android)**
+   - Lenguaje: Kotlin
+   - Entorno: Android Studio
+   - Almacenamiento local: Room (SQLite)
+   - Comunicación con API: Retrofit
+
+2. **Backend (API REST)**
+   - Framework: FastAPI (Python)
+   - ORM: SQLAlchemy
+   - Base de datos: MySQL
+   - Validación: Pydantic
+   - Seguridad: Auth0 con tokens JWT
+   - Documentación automática: Swagger / ReDoc
+
+3. **Base de datos**
+   - Persistencia de datos (con uso de MySQL)
+   - Índices para búsquedas eficientes (solo en tablas más utilizadas)
+   - Foreign Keys para garantizar integridad
+
+El resultado de la arquitectura sería el siguiente:
+
+![Modelo cliente-servidor aplicado a nuestra app](<img/modelo cliente-servidor.png>)
+
+### Estándares de comunicación
+
+- Todas las peticiones se realizarán mediante _HTTP(S)_ con formato de intercambio _JSON_.
+- Los endpoints estarán organizados de forma lógica por recursos: `/users/`, `/games/`, `/reviews/`, etc.
+- Autenticación mediante token JWT pasado en el encabezado `Authorization: Bearer`.
+
+---
+
 ## 4.1. Requisitos funcionales
 
 El sistema debe permitir a los usuarios realizar todas las operaciones esperables de una plataforma de gestión de backlog de videojuegos. Para ello, se identifican los siguientes requisitos funcionales:
@@ -35,37 +72,6 @@ El sistema debe permitir a los usuarios realizar todas las operaciones esperable
 - RFO11 — Capacidad para recibir recomendaciones de juegos personalizadas (a implementar en futuras versiones).
 - RFO12 — Posibilidad de denunciar contenido inapropiado o usuarios (previsto a largo plazo).
 - RFO13 — Registro y visualización del progreso en juegos (porcentaje, capítulos, etc.).
-
----
-
-### Arquitectura del sistema
-
-Por otro lado, será necesario dividir la aplicación en tres capas:
-
-1. **Frontend móvil (Android)**
-   - Lenguaje: Kotlin
-   - Entorno: Android Studio
-   - Almacenamiento local: Room (SQLite)
-   - Comunicación con API: Retrofit
-
-2. **Backend (API REST)**
-   - Framework: FastAPI (Python)
-   - ORM: SQLAlchemy
-   - Base de datos: MySQL
-   - Validación: Pydantic
-   - Seguridad: Auth0 con tokens JWT
-   - Documentación automática: Swagger / ReDoc
-
-3. **Base de datos**
-   - Persistencia de datos (con uso de MySQL)
-   - Índices para búsquedas eficientes (solo en tablas más utilizadas)
-   - Foreign Keys para garantizar integridad
-
-### Estándares de comunicación
-
-- Todas las peticiones se realizarán mediante _HTTP(S)_ con formato de intercambio _JSON_.
-- Los endpoints estarán organizados de forma lógica por recursos: `/users/`, `/games/`, `/reviews/`, etc.
-- Autenticación mediante token JWT pasado en el encabezado `Authorization: Bearer`.
 
 ## 4.2. Requisitos de información
 
