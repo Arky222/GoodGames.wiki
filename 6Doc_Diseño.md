@@ -284,193 +284,51 @@ Por otra parte, la siguiente línea, permite indicar una carpeta del sistema en 
 ./db_scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
 ```
 
-Esta carpeta se encuentra en el mismo directorio que el `db/docker-compose.yml` y su contenido se copiará dentro de la carpeta del contenedor de docker reservada para ello. En nuestro caso, contiene el siguiente script SQL:
-
-```sql
--- Tabla de plataformas
-CREATE TABLE platforms (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  igdb_id INT,
-  name VARCHAR(100) NOT NULL UNIQUE
-);
-
--- Tabla de géneros
-CREATE TABLE genres (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  igdb_id INT,
-  name VARCHAR(100) NOT NULL UNIQUE
-);
-
--- Tabla de juegos
-CREATE TABLE games (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  title VARCHAR(255) NOT NULL,
-  igdb_id INT
-);
-
--- Tabla de relación N:N entre juegos y plataformas
-CREATE TABLE game_platforms (
-  game_id INT NOT NULL,
-  platform_id INT NOT NULL,
-  PRIMARY KEY (game_id, platform_id),
-  FOREIGN KEY (game_id) REFERENCES games(id),
-  FOREIGN KEY (platform_id) REFERENCES platforms(id)
-);
-
--- Tabla de relación N:N entre juegos y géneros
-CREATE TABLE game_genres (
-  game_id INT NOT NULL,
-  genre_id INT NOT NULL,
-  PRIMARY KEY (game_id, genre_id),
-  FOREIGN KEY (game_id) REFERENCES games(id),
-  FOREIGN KEY (genre_id) REFERENCES genres(id)
-);
-
--- Tabla de usuarios
-CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(100) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
-  full_name VARCHAR(255) NOT NULL,
-  birth_date DATE NOT NULL,
-  profile_picture_url VARCHAR(500),
-  email VARCHAR(255) NOT NULL UNIQUE,
-  steam_id_64 BIGINT,
-  is_good_gamer BOOLEAN NOT NULL DEFAULT FALSE
-);
-
--- Tabla de reseñas
-CREATE TABLE reviews (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  game_id INT NOT NULL,
-  title VARCHAR(255) NOT NULL,
-  body TEXT,
-  stars TINYINT NOT NULL CHECK (stars BETWEEN 1 AND 5),
-  platform_id INT NOT NULL,
-  hours_spent INT CHECK (hours_spent >= 0),
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id),
-  FOREIGN KEY (game_id) REFERENCES games(id),
-  FOREIGN KEY (platform_id) REFERENCES platforms(id)
-);
-
--- Tabla de “me gusta” a reseñas
-CREATE TABLE review_likes (
-  review_id INT NOT NULL,
-  user_id INT NOT NULL,
-  liked_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (review_id, user_id),
-  FOREIGN KEY (review_id) REFERENCES reviews(id),
-  FOREIGN KEY (user_id) REFERENCES users(id)
-);
-
--- Tabla de listas de usuario (ej. backlog, wishlist…)
-CREATE TABLE lists (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  name VARCHAR(100) NOT NULL,
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE (user_id, name),
-  FOREIGN KEY (user_id) REFERENCES users(id)
-);
-
--- Tabla de items en cada lista
-CREATE TABLE list_items (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  list_id INT NOT NULL,
-  game_id INT NOT NULL,
-  added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (list_id) REFERENCES lists(id),
-  FOREIGN KEY (game_id) REFERENCES games(id)
-);
-
-CREATE INDEX idx_games_igdb_id ON games(igdb_id);
-```
+Esta carpeta se encuentra en el mismo directorio que el `db/docker-compose.yml` y su contenido se copiará dentro de la carpeta del contenedor de docker reservada para ello. En nuestro caso, contiene el script SQL indicado anteriormente.
 
 ### Testeo BD
 
-Para el testeo de la base de datos, hemos indicado algunos valores de ejemplo. Una vez se lance la aplicación, estos valores serán eliminados de la base de datos:
-
-```sql
--- Insertar plataformas
-INSERT INTO platforms (igdb_id, name) VALUES
-(1, 'PC'),
-(2, 'PlayStation 4'),
-(3, 'Xbox One'),
-(4, 'Nintendo Switch'),
-(5, 'PC VR');
-
--- Insertar géneros
-INSERT INTO genres (igdb_id, name) VALUES
-(1, 'Action'),
-(2, 'Adventure'),
-(3, 'RPG'),
-(4, 'Shooter'),
-(5, 'Strategy');
-
--- Insertar juegos
-INSERT INTO games (title, igdb_id) VALUES
-('The Witcher 3: Wild Hunt', 1),
-('Red Dead Redemption 2', 2),
-('Super Mario Odyssey', 3),
-('DOOM Eternal', 4),
-('Sid Meiers Civilization VI', 5);
-
--- Relación entre juegos y plataformas
-INSERT INTO game_platforms (game_id, platform_id) VALUES
-(1, 1), -- The Witcher 3: Wild Hunt en PC
-(1, 2), -- The Witcher 3: Wild Hunt en PS4
-(2, 2), -- Red Dead Redemption 2 en PS4
-(2, 3), -- Red Dead Redemption 2 en Xbox One
-(3, 4), -- Super Mario Odyssey en Switch
-(4, 1), -- DOOM Eternal en PC
-(4, 2), -- DOOM Eternal en PS4
-(5, 1), -- Civilization VI en PC
-(5, 2); -- Civilization VI en PS4
-
--- Relación entre juegos y géneros
-INSERT INTO game_genres (game_id, genre_id) VALUES
-(1, 1), -- The Witcher 3: Wild Hunt es Action
-(1, 3), -- The Witcher 3: Wild Hunt es RPG
-(2, 1), -- Red Dead Redemption 2 es Action
-(2, 2), -- Red Dead Redemption 2 es Adventure
-(3, 2), -- Super Mario Odyssey es Adventure
-(4, 4), -- DOOM Eternal es Shooter
-(5, 5); -- Civilization VI es Strategy
-
--- Insertar usuarios
-INSERT INTO users (username, password_hash, full_name, birth_date, profile_picture_url, email, steam_id_64, is_good_gamer) VALUES
-('gamer123', 'hashed_password_1', 'John Doe', '1990-05-15', 'http://example.com/profile1.jpg', 'johndoe@example.com', 12345678901234567, TRUE),
-('player456', 'hashed_password_2', 'Jane Smith', '1985-10-25', 'http://example.com/profile2.jpg', 'janesmith@example.com', 23456789012345678, FALSE);
-
--- Insertar reseñas
-INSERT INTO reviews (user_id, game_id, title, body, stars, platform_id, hours_spent) VALUES
-(1, 1, 'Amazing Game!', 'The Witcher 3 is a masterpiece of RPG design!', 5, 1, 100),
-(2, 2, 'Epic Adventure', 'Red Dead Redemption 2 has one of the best stories in gaming!', 5, 2, 75);
-
--- Insertar "me gusta" a reseñas
-INSERT INTO review_likes (review_id, user_id, liked_at) VALUES
-(1, 2, '2025-05-10 12:00:00'),
-(2, 1, '2025-05-10 13:00:00');
-
--- Insertar listas de usuario
-INSERT INTO lists (user_id, name) VALUES
-(1, 'Backlog'),
-(1, 'Wishlist'),
-(2, 'Wishlist');
-
--- Insertar items en listas
-INSERT INTO list_items (list_id, game_id) VALUES
-(1, 1), -- Backlog de John Doe tiene The Witcher 3
-(1, 2), -- Backlog de John Doe tiene Red Dead Redemption 2
-(2, 3), -- Wishlist de John Doe tiene Super Mario Odyssey
-(2, 4), -- Wishlist de John Doe tiene DOOM Eternal
-(3, 5); -- Wishlist de Jane Smith tiene Civilization VI
-```
+Para el testeo de la base de datos, hemos indicado algunos valores de ejemplo. Una vez se lance la aplicación, estos valores serán eliminados de la base de datos.
 
 Estos valores se han introducido en la base de datos a mano a través de `PhpMyAdmin` y su consola de SQL. El script se puede encontrar en `db/dbscripts/zexampledata.sql`
 
 Una vez ejecutado el código que pone en marcha la API y habiendo realizado la conexión a la base de datos y el código pertinente en Python, podemos observar que podemos acceder a la información de la base de datos correctamente. El siguiente ejemplo es de una llamada con Imsomnia (a la API, en este momento, todo local):
 
 ![Llamada a API con Imsomnia](img/ejemplollamadaAPI.png)
+
+### Diagrama de componentes
+
+#### Estructura del código
+
+| Componente | Paquete | Tipo                     | Descripción larga |
+| ----------------------- | ------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AddToListDialog         | com.pfg.goodgames.ui.components | UI Composable            | Diálogo modal que permite al usuario añadir un juego a una lista existente o crear una nueva lista para agregar el juego. Incluye gestión del estado local para mostrar cargando, errores, listado de listas del usuario, y controles para crear nuevas listas. |
+| CreateListDialog        | com.pfg.goodgames.ui.components | UI Composable            | Diálogo modal para la creación de una nueva lista o colección de juegos. Valida el nombre ingresado, maneja el enfoque automático en el campo de texto, y permite cancelar o confirmar la creación, notificando al componente padre mediante callbacks. |
+| PasswordField           | com.pfg.goodgames.ui.components | UI Composable            | Componente de campo de texto especializado para ingresar contraseñas, que permite alternar la visibilidad del texto para facilitar la entrada y evitar errores. Incluye diseño personalizado con fondo translúcido y manejo de estados de visibilidad. |
+| UserListItem            | com.pfg.goodgames.ui.components | UI Composable            | Componente que representa un elemento de la lista de usuario, mostrando detalles como nombre de la lista, descripción y número de juegos incluidos, usado para mostrar visualmente cada lista en interfaces de usuario. |
+| WriteReviewDialog       | com.pfg.goodgames.ui.components | UI Composable            | Diálogo para que el usuario pueda escribir una reseña de un juego, incluyendo campos para título, texto y valoración, con botones para cancelar o enviar la reseña, y gestión de estado local para validaciones y errores. |
+| AddToListViewModel      | com.pfg.goodgames.ui.screens    | ViewModel                | ViewModel que maneja la lógica para el flujo de añadir un juego a listas de usuario. Gestiona la carga de datos desde la API, mantiene estados de carga y error, controla la creación de listas nuevas, la adición a listas existentes y la visibilidad del diálogo. |
+| CollectionsScreen       | com.pfg.goodgames.ui.screens    | UI Composable            | Pantalla principal para gestionar las colecciones de listas de usuario. Maneja estados de carga, errores, y listado de colecciones. Permite la selección de listas para navegar a su contenido, así como crear o eliminar listas con diálogos de confirmación y creación. |
+| CollectionsViewModel    | com.pfg.goodgames.ui.screens    | ViewModel                | ViewModel que gestiona la lógica para la pantalla de colecciones de listas de usuario. Controla la carga de listas del usuario desde la API, gestiona estados de carga, errores, diálogos de creación y eliminación de listas. Incluye métodos para cargar detalles del usuario, crear nuevas listas, mostrar y ocultar diálogos, y confirmar la eliminación de listas. Actualiza el estado UI reactivo mediante `StateFlow`. |
+| GameViewModel           | com.pfg.goodgames.ui.screens    | ViewModel                | ViewModel que gestiona la lógica para la pantalla de detalles de un juego. Maneja la carga de información del juego, plataformas disponibles, y reseñas con estados de carga y error. Incluye métodos para abrir y cerrar el diálogo de escribir reseña, enviar reseñas nuevas, obtener detalles y plataformas del juego, obtener y actualizar reseñas, y gestionar acciones de "like" y "dislike" en reseñas. Utiliza coroutines para operaciones asíncronas. |
+| HomeViewModel           | com.pfg.goodgames.ui.screens    | ViewModel                | ViewModel que gestiona la lógica para la pantalla principal (home) de la app. Mantiene flujos reactivos de juegos en tendencia, próximos lanzamientos y resultados de búsqueda. Controla el estado de búsqueda con debounce, maneja el texto de búsqueda y muestra mensajes snackbar al usuario. Usa coroutines para cargar datos y actualizar resultados. |
+| ListContentScreen       | com.pfg.goodgames.ui.screens    | Composable               | Pantalla Compose que muestra el contenido de una lista de juegos específica de un usuario. Gestiona la carga de detalles y elementos de la lista mediante un ViewModel (`ListContentViewModel`). Incluye estados de carga, error y lista vacía con distintos mensajes y componentes visuales. Permite eliminar juegos de la lista mediante swipe con confirmación en un diálogo. Actualiza el título del padre y muestra snackbars en caso de error. Usa componentes personalizados como `GlassCard`, `GlassButton` y un fondo con gradiente. Implementa navegación hacia el detalle del juego al pulsar un elemento. |
+| GameListItem            | com.pfg.goodgames.ui.screens    | Composable               | Composable que representa un elemento individual de juego dentro de la lista. Muestra el título del juego dentro de una tarjeta personalizada (`GlassCard`) y es clickable para navegar a la pantalla de detalle del juego. |
+| ListContentUiState      | com.pfg.goodgames.ui.screens    | Data class               | Estado UI para la pantalla de contenido de lista de juegos, que contiene: los detalles de la lista (`ListContentResponse?`), un indicador de carga (`isLoading`), un mensaje de error (`error`), el id del juego que se está eliminando (`removingGameId`), si se debe mostrar el diálogo de confirmación para borrar un juego (`showDeleteConfirmDialog`) y el juego a eliminar (`gameToRemove`). Representa el estado completo de la UI y es observado por la Compose screen. |
+| ListContentViewModel    | com.pfg.goodgames.ui.screens    | ViewModel                | ViewModel responsable de manejar la lógica de negocio de la pantalla de contenido de listas. Carga los detalles del usuario (usando `UserSessionManager` y `ApiClient`) y la lista de juegos asociada, maneja estados de carga y error, y controla la eliminación de juegos en la lista con confirmación previa. Usa corrutinas para llamadas asíncronas a la API y actualiza un `MutableStateFlow` que es observado por la UI. |
+| LoginScreen             | com.pfg.goodgames.ui.screens    | @Composable              | Pantalla de login con campos para usuario y contraseña, que incluye validación básica (no campos vacíos), hash MD5 local de la contraseña antes de enviar, botón para iniciar sesión y enlace para navegar a registro. Usa componentes personalizados (`GlassCard`, `GlassButton`, `PasswordField`) y diseño con fondo degradado y efectos translúcidos para un look moderno. Estado local gestionado con `remember`. |
+| ProfileScreen           | com.pfg.goodgames.ui.screens    | @Composable              | Pantalla que muestra información detallada del perfil del usuario autenticado. Gestiona distintos estados UI (cargando, éxito, error, no logueado) usando un ViewModel que obtiene datos del `UserSessionManager`. Muestra la foto de perfil, nombre, username, email, fecha de nacimiento, Steam ID y estado "Good Gamer" con íconos representativos. Usa diseño con fondo degradado y tarjetas translúcidas (`GlassCard`). |
+| ProfileUiState          | com.pfg.goodgames.ui.screens    | Sealed class             | Representa los distintos estados UI posibles en la pantalla de perfil: `Loading`, `Success` (con datos del usuario), `Error` (con mensaje), y `NotLoggedIn` para cuando no hay token. Permite al ViewModel y UI manejar la visualización adecuada según el estado actual. |
+| ProfileViewModel        | com.pfg.goodgames.ui.screens    | ViewModel                | ViewModel que gestiona la lógica para la pantalla de perfil. Al inicializarse intenta obtener el token de autenticación desde `UserSessionManager`. Si no hay token, emite estado `NotLoggedIn`. Si hay token, realiza una llamada asíncrona a la API para obtener detalles del usuario (`ApiClient.getUserDetails()`), actualizando el estado UI a `Success` con datos o `Error` si falla. Maneja el estado UI con un `MutableStateFlow` para ser observado desde la UI Compose. |
+| ProfileViewModelFactory | com.pfg.goodgames.ui.screens    | ViewModelFactory         | Factory para instanciar `ProfileViewModel`, inyectando `UserSessionManager`. Permite que la pantalla `ProfileScreen` cree su ViewModel con dependencia externa gestionada, facilitando la inyección y pruebas. |
+| SignUpScreen            | com.pfg.goodgames.ui.screens    | UI Composable            | Pantalla de registro de usuario que incluye campos para nombre de usuario, email, contraseña (y confirmación), nombre, apellidos, fecha de nacimiento y Steam ID opcional. Realiza validaciones de formato y coherencia de datos en cliente. Usa un DatePickerDialog para selección de fecha y transforma la contraseña con MD5 antes de enviar. Incluye enlace para cambiar a pantalla de login. |
+| Colors.kt               | com.pfg.goodgames.ui.theme      | Theme Colors             | Archivo que define la paleta de colores para el tema Glassmorphism, incluyendo variantes para tema claro y oscuro, colores de superficie con transparencias para efecto vidrio, colores acento modernos, y colores específicos para campos de entrada y botones. También provee getters composables para cambiar colores según el modo claro/oscuro del sistema. |
+| GlassComponents.kt      | com.pfg.goodgames.ui.theme      | UI Composables           | Contiene múltiples componentes reutilizables con efecto glassmorphism para la UI, incluyendo modificadores para aplicar fondo y borde translúcido, tarjetas (`GlassCard`), superficies (`GlassSurface`), botones (`GlassButton`), barra superior (`GlassTopAppBar`), barra de navegación inferior (`GlassBottomNavigationBar`), elementos de navegación (`GlassNavigationItem`), botón flotante (`GlassFloatingActionButton`), campos de texto (`GlassTextField`) y campos de contraseña (`GlassPasswordField`). Incluye soporte para temas claros y oscuros. |
+| Shapes.kt               | com.pfg.goodgames.ui.theme      | Definición de formas     | Define las formas y esquinas redondeadas usadas en la UI de la app, con distintos tamaños predefinidos (small, medium, large) y variantes extra como pillShape, cardShape y dialogShape para unificar el estilo visual de los componentes. |
+| Theme.kt                | com.pfg.goodgames.ui.theme      | Definición de temas      | Define dos esquemas de color (LightColors y DarkColors) para la aplicación siguiendo la estética glassmorphism, usando colores personalizados para los elementos principales, de fondo, secundarios y variantes de superficie. Incluye la función composable `AppTheme` que selecciona automáticamente el esquema según el modo oscuro del sistema y aplica los estilos (colores, tipografía y formas) globalmente a la app. |
+| Typography.kt           | com.pfg.goodgames.ui.theme      | Definición de tipografía | Define un conjunto personalizado de estilos tipográficos para la aplicación basados en Material3, con jerarquía clara para diferentes tamaños y pesos de fuente. Incluye estilos para display, headlines, títulos, texto cuerpo y etiquetas, con propiedades como tamaño, peso, interlineado y espaciado. |
+| ImageCarousel & ReviewItemCard | com.pfg.goodgames.ui.components | UI Composables | Componentes UI para mostrar un carrusel horizontal de imágenes con distintas transformaciones de URL según el tipo (capturas, artworks, miniaturas) y una tarjeta de reseña detallada que incluye título, estrellas, usuario, plataforma, fecha formateada, texto de la reseña, horas jugadas, contador de likes con botón interactivo para dar o quitar "like" mostrando un indicador de carga cuando se está procesando la acción. Usa GlassCard para el fondo translúcido, manejo de estados, y composables Material3 para diseño y tipografía. |
+
+#### Diagrama de componentes visual
+
+![Diagrama de componentes](img/DiagramaComponentes.png)
