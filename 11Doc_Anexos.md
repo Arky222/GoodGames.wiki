@@ -1,1 +1,1 @@
-_Por ejemplo, planos, especificaciones de los programas que se usen..._
+No contamos con anexos para este proyecto.
