@@ -29,4 +29,13 @@ Puedes acceder a cualquiera de ellos en las siguientes secciones de la Wiki:
 
 ---
 
+#### Documentación API
+
+Con respecto a la documentación de la API, contamos con dos opciones:
+
+1. [Opción 1](https://goodgames.informatica.iesgrancapitan.org/api/docs) --> Esta versión permite hacer llamadas a la propia API, observando las respuestas del servidor.
+2. [Opción 2](https://goodgames.informatica.iesgrancapitan.org/api/redoc) --> Esta versión cuenta con menos funcionalidad, pero más información (ejemplos más extensos, esquemas, etc.), además de ser más intuitiva.
+
+---
+
 __**Ayuda:**_ Consulta [la documentación oficial de Github sobre la creación de páginas](https://docs.github.com/es/github/building-a-strong-community/documenting-your-project-with-wikis) en la wiki si tienes alguna duda_
