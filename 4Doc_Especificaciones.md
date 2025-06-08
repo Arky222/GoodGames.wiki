@@ -14,15 +14,15 @@ Por otro lado, será necesario dividir la aplicación en tres capas:
    - Almacenamiento local: Room (SQLite)
    - Comunicación con API: Retrofit
 
-2. **Backend (API REST)**
+2. **Backend (API REST con HTTPs)**
    - Framework: FastAPI (Python)
    - ORM: SQLAlchemy
    - Base de datos: MySQL
    - Validación: Pydantic
-   - Seguridad: Auth0 con tokens JWT
+   - Seguridad: Auth0 con tokens JWT y uso de protocolo HTTPs
    - Documentación automática: Swagger / ReDoc
 
-3. **Base de datos**
+3. **Base de datos en Servidor externo**
    - Persistencia de datos (con uso de MySQL)
    - Índices para búsquedas eficientes (solo en tablas más utilizadas)
    - Foreign Keys para garantizar integridad

@@ -228,63 +228,22 @@ Table list_items {
 
 ---
 
-### Contenedor de Docker
+### Despliegue de la base de datos
 
-A continuación, indicamos el `db/docker-compose.yml` que hemos utilizado para lanzar la base de datos en un contenedor de Docker:
+En el [Manual de Despliegue](Manual_Despliegue) se desarrolla de forma extensa el despliegue necesario para la base de datos en una máquina virtual con Debian alojada en los servidores del centro.
 
-```yml
-version: '3.8'
+En resumen, se realizan las siguientes acciones:
 
-services:
-  mysql:
-    image: mysql:latest
-    container_name: mysql-db
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
-      MYSQL_DATABASE: "${MYSQL_DATABASE}"
-      MYSQL_USER: "${MYSQL_USER}"
-      MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
-    ports:
-      - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-      - ./db_scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
-
-  phpmyadmin:
-    image: phpmyadmin:latest
-    container_name: phpmyadmin
-    restart: always
-    environment:
-      PMA_HOST: mysql
-      PMA_PORT: 3306
-      PMA_USER: "${MYSQL_USER}"
-      PMA_PASSWORD: "${MYSQL_PASSWORD}"
-    ports:
-      - "8080:80"
-
-volumes:
-  mysql_data:
-```
-
-Como se puede observar, utilizamos las dos últimas imágenes de docker de `mysql` y `phpmyadmin`. Para el usuario, la base de datos y las contraseñas, hemos decidido utilizar un archivo `.env` (este archivo no estará disponible en el repositorio, pero puedes ver [la documentación aquí](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/) sobre cómo usarlo en docker).
-
-Este archivo de variables de entorno se debe denominar `.env`, debe hallarse en la misma ruta que el `db/docker-compose.yml` y debe contener la siguiente estructura:
-
-```txt
-MYSQL_ROOT_PASSWORD=VALOR
-MYSQL_DATABASE=VALOR
-MYSQL_USER=VALOR
-MYSQL_PASSWORD=VALOR
-```
-
-Por otra parte, la siguiente línea, permite indicar una carpeta del sistema en la que colocaremos el script de nuestra base de datos (en nuestro caso: `db/dbscripts/init.sql`):
-
-```txt
-./db_scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
-```
-
-Esta carpeta se encuentra en el mismo directorio que el `db/docker-compose.yml` y su contenido se copiará dentro de la carpeta del contenedor de docker reservada para ello. En nuestro caso, contiene el script SQL indicado anteriormente.
+- Se accede al servidor por ``SSH`` y se trabaja como superusuario.
+- Se instala y configura ``MariaDB`` con seguridad reforzada (sin acceso root remoto, sin usuarios anónimos).
+- Se crea la base de datos goodgamesdb y el usuario apigoodgames con permisos locales.
+- Se instala ``phpMyAdmin`` y se enlaza a ``Apache`` para gestionar la base de datos vía web.
+- Se instala ``Python3`` y se configura un entorno virtual en ``/opt/api``.
+- Se copian los archivos del proyecto FastAPI al servidor usando scp.
+- Se instalan las dependencias de Python necesarias (``FastAPI``, ``SQLAlchemy``, etc.).
+- Se crea un servicio ``systemd`` para lanzar ``FastAPI`` con ``Uvicorn`` como backend.
+- Se configura ``Apache`` con proxy inverso para exponer ``FastAPI`` en ``/api``.
+- Se ajusta el ``root_path`` en ``FastAPI`` y se definen las variables de entorno en el archivo ``.env``.
 
 ### Testeo BD
 
