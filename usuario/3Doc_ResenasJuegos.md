@@ -46,4 +46,4 @@ En cualquier reseña que estés viendo (excepto las tuyas propias, usualmente):
 *   Puedes pulsar el botón "**Me gusta**" para indicar que te ha parecido útil o interesante.
 *   Si ya le diste "Me gusta", el botón cambiará a "**Quitar Me gusta**" (o un icono similar) para deshacer la acción.
 
-![Botón Me Gusta/Quitar Me Gusta en una reseña](../img/3-4-3-megustaresena.png)
+![Botón Me Gusta/Quitar Me Gusta en una reseña](img/3-4-3-megustaresena.png)
