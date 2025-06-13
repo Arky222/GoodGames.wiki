@@ -4,7 +4,7 @@ Si eres un nuevo usuario, necesitarás crear una cuenta para acceder a todas las
 
 1.  En la pantalla de inicio de sesión, pulsa en "**Regístrate**".
 
-![Pantalla de Inicio de Sesión con botón Regístrate resaltado](img/1-1-botonregistrarse.png)
+<img src="img/1-1-botonregistrarse.png" alt="Pantalla de Inicio de Sesión" style="max-height: 300px;">
 
 2.  Completa el formulario de registro con los siguientes datos:
     *   **Nombre de usuario**: Elige un nombre único. Solo puede contener letras, números, y los caracteres `_`, `.` y `-`.
