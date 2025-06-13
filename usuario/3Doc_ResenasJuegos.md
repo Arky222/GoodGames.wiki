@@ -1,61 +1,49 @@
-Accede a tu información personal, tus contribuciones y los ajustes de la aplicación desde la pestaña "**Perfil**".
+Puedes leer y escribir reseñas para los juegos.Add commentMore actions
 
-![Pantalla de Perfil completa](img/2-3-perfil.png)
+## 3.4.1. Escribir una Reseña
 
-![Pantalla de Perfil completa](img/3-5-2-perfilresenas.png)
+1.  Ve a la pantalla de detalles del juego que quieres reseñar.
+2.  En la sección "**Reseñas**", pulsa el botón "**Escribir reseña**".
 
-## 3.5.1. Ver Información del Perfil
+![Botón Escribir Reseña en Detalles del Juego](img/3-4-1-anadirresena.png)
 
-La pantalla de perfil muestra:
-*   **Foto de perfil** (si aplica).
-*   **Información de la cuenta**:
-    *   **Nombre completo**.
-    *   **Nombre de usuario**.
-    *   **Correo electrónico**.
-    *   **Fecha de nacimiento**.
-    *   **Steam ID** (si lo proporcionaste).
-*   **Estado Good Gamer**: Indica si tu cuenta está verificada o tiene algún estatus especial.
+3.  Se abrirá el diálogo "**Escribir reseña para [Nombre del Juego]**".
 
-## 3.5.2. Mis Reseñas
+![Diálogo reseña](img/3-4-1-dialogoresena.png)
 
-1.  En tu perfil, busca la opción "**Ver todas tus reseñas de juegos**" o similar.
-2.  Pulsa "**Ir a Mis Reseñas**".
-3.  Se mostrará la pantalla "**Mis reseñas**" con un listado de todas las reseñas que has escrito.
+4.  Completa los siguientes campos:
+    *   **Título de la reseña**: Un título descriptivo. (Obligatorio)
+    *   **Tu reseña**: El contenido de tu opinión. (Obligatorio)
+    *   **Tu puntuación**: Selecciona una calificación (ej. estrellas).
+    *   **Plataforma jugada**: Selecciona la plataforma en la que jugaste. (Obligatorio)
+    *   **Horas jugadas (opcional)**: Número de horas que dedicaste al juego.
+5.  Pulsa "**Enviar reseña**".
+6.  Si la reseña se envía con éxito, verás: "**¡Reseña enviada con éxito!**"
 
-![Pantalla Mis Reseñas](img/3-5-2-misresenas.png)
+**Errores comunes:**
+*   "El título не puede estar vacío."
+*   "El contenido de la reseña no puede estar vacío."
+*   "Selecciona una plataforma."
 
-    *   Cada reseña en la lista muestra:
-        *   Nombre del juego.
-        *   Tu puntuación.
-        *   Plataforma.
-        *   Fecha.
-        *   Horas jugadas.
-        *   Número de "Me gusta" recibidos.
-    *   Si no has escrito reseñas: "**Aún no has escrito ninguna reseña.**"
+## 3.4.2. Ver Reseñas
 
-## 3.5.3. Ajustes
+*   **En la pantalla de detalles del juego**: La sección "**Reseñas**" muestra las opiniones de otros usuarios.
+    *   Cada reseña muestra:
+        *   Título y contenido.
+        *   Autor y plataforma (`Por: [Usuario] en [Plataforma]`).
+        *   Fecha de publicación (`Publicado: [Fecha]`).
+        *   Horas jugadas (`Jugado durante: [X] horas`).
+        *   Número de "Me gusta" (`Me gusta: [X]`).
+        *   Botón para dar/quitar "Me gusta".
+    *   Si no hay reseñas: "**Aún no hay reseñas. ¡Sé el primero en escribir una!**"
+*   **En tu perfil (Mis Reseñas)**: Puedes ver todas las reseñas que has escrito (ver [3.5.2 Mis Reseñas](#352-mis-reseñas)).
 
-En la sección "**Ajustes**" de tu perfil, puedes configurar:
-*   **Tema**: Cambia la apariencia visual de la aplicación (ej. claro/oscuro).
-    *   Pulsa "**Tema**" y luego "**Seleccionar tema**".
+![Sección Reseñas en Detalles del Juego](img/3-4-2-verresena.png)
 
-![Opciones de selección de Tema](img/3-5-3-opcionestema.png)
+## 3.4.3. Gestionar "Me Gusta" en Reseñas
 
-*   **Idioma**: Cambia el idioma de la interfaz de la aplicación.
-    *   Pulsa "**Idioma**" y luego "**Seleccionar idioma**".
+En cualquier reseña que estés viendo (excepto las tuyas propias, usualmente):
+*   Puedes pulsar el botón "**Me gusta**" para indicar que te ha parecido útil o interesante.
+*   Si ya le diste "Me gusta", el botón cambiará a "**Quitar Me gusta**" (o un icono similar) para deshacer la acción.
 
-![Opciones de selección de Idioma](img/3-5-3-opcionesidioma.png)
-
-*   **Restablecer foto de perfil / Quitar foto personalizada**: Opciones para gestionar tu imagen de perfil (si la funcionalidad está implementada).
-
-## 3.5.4. Cambiar foto perfil
-
-1.  En la pantalla de Perfil, busca y pulsa sobre el "**icono de perfil**".
-
-![Botón Cambiar Foto en Pantalla de Perfil](img/3-5-4-cambiarfoto.png)
-
-2.  Se te permitirá seleccionar un icono de perfil.
-
----
-
-¡Gracias por usar GoodGames! Esperamos que disfrutes de la aplicación. Si tienes alguna duda o problema, no dudes en contactar con nuestro soporte.
+![Botón Me Gusta/Quitar Me Gusta en una reseña](../img/3-4-3-megustaresena.png)
