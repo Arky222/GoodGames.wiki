@@ -26,3 +26,6 @@
         10. [Configurar proxy inverso con Apache](10Doc_Proxy_Inverso_Apache)
         11. [Configurar HTTPS (puerto 443), root_path y variables de entorno](11Doc_HTTPS_rootpath_varentorno)
     - [Manual de Usuario](Manual_Usuario)
+        1. [Primeros Pasos](1Doc_PrimerosPasos)
+        2. [Navegación Principal](2Doc_NavegacionPrincipal)
+        3. [Funcionalidades Detalladas](3Doc_FuncionesDetalladas)
