@@ -2,7 +2,7 @@ Accede a tu información personal, tus contribuciones y los ajustes de la aplica
 
 ![Pantalla de Perfil completa](img/2-3-perfil.png)
 
-![Pantalla de Perfil completa](img/3-5-2-perfilreseñas.png)
+![Pantalla de Perfil completa](img/3-5-2-perfilresenas.png)
 
 ## 3.5.1. Ver Información del Perfil
 
