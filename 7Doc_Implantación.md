@@ -1,1 +1,1 @@
-_Pasos necesarios para instalar la solución. (Si tiene un manual desarrollado, enlaza aquí al manual en la wiki)_
+En cuanto a la implantación de la solución, se recomienda visitar la sección de la wiki [Manual de Despliegue](Manual_Despliegue). Por otro lado, si se desea instalar la aplicación, se recomienda utilizar [el siguiente APK](https://github.com/iesgrancapitan-proyectos/202425dam-junio-GoodGames-SergioMartinezAlexCoca/raw/refs/heads/main/instaladorapp/app-debug.apk).
