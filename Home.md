@@ -38,4 +38,8 @@ Con respecto a la documentación de la API, contamos con dos opciones:
 
 ---
 
+Enlace a la [presentación en Canvas](https://www.canva.com/design/DAGqbhM6TnM/IT7P51Uox0vAFV2dn7Ir7A/view?utm_content=DAGqbhM6TnM&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h36d688ee97).
+
+---
+
 __**Ayuda:**_ Consulta [la documentación oficial de Github sobre la creación de páginas](https://docs.github.com/es/github/building-a-strong-community/documenting-your-project-with-wikis) en la wiki si tienes alguna duda_
