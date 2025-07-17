@@ -50,7 +50,7 @@ El ecosistema de desarrollo se compone de herramientas modernas, multiplataforma
 ## 8.3. Personal
 
 - **Desarrolladores del proyecto**
-    - [@Smarcas](https://github.com/Smarcas) — Responsable principalmente del _backend_ (gestión de la base de datos SQL, creación de los endpoints usando FastAPI, SQLAlchemy y Pydantic en Python) y de la documentación.
+    - [@Arky222](https://github.com/Arky222) — Responsable principalmente del _backend_ (gestión de la base de datos SQL, creación de los endpoints usando FastAPI, SQLAlchemy y Pydantic en Python) y de la documentación.
     - [@Alecocluc](https://github.com/Alecocluc) — Responsable principalmente del _frontend_ (comunicación con la api propia y creación de la interfaz móvil).
 
 - **Tutor docente**

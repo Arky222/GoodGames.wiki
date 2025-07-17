@@ -8,4 +8,4 @@ a2enconf phpmyadmin
 systemctl reload apache2
 ```
 
-Ahora lanzamos desde phpMyAdmin [nuestro script SQL](https://github.com/iesgrancapitan-proyectos/202425dam-junio-GoodGames-SergioMartinezAlexCoca/blob/main/db/db_scripts/init.sql).
+Ahora lanzamos desde phpMyAdmin [nuestro script SQL](https://github.com/Arky222/GoodGames/blob/main/db/db_scripts/init.sql).

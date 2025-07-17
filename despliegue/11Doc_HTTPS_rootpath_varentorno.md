@@ -35,7 +35,7 @@ APIapp = FastAPI(
     version="1.3",
     contact={
         "name": "Sergio Martínez ||| Álex Coca",
-        "url": "https://github.com/iesgrancapitan-proyectos/202425dam-junio-GoodGames-SergioMartinezAlexCoca.git",
+        "url": "https://github.com/Arky222/GoodGames.git",
     }
 )
 ```
@@ -50,7 +50,7 @@ APIapp = FastAPI(
     root_path="/api",
     contact={
         "name": "Sergio Martínez ||| Álex Coca",
-        "url": "https://github.com/iesgrancapitan-proyectos/202425dam-junio-GoodGames-SergioMartinezAlexCoca.git",
+        "url": "https://github.com/Arky222/GoodGames.git",
     }
 )
 ```
